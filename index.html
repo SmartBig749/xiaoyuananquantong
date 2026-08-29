@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>校园安全通自动答题工具 (xiaoyuananquantong)</title>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary: #64748b;
+  --success: #16a34a;
+  --warning: #d97706;
+  --error: #dc2626;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+html { 
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+button, input { 
+  font: inherit; 
+  cursor: pointer;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: 20px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.feature-card {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.feature-description {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.main-content {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  flex: 1;
+  padding: 16px 24px;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tab.active {
+  color: var(--primary);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary);
+}
+
+.tab:hover:not(.active) {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.tab-content {
+  padding: 32px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  cursor: pointer;
+}
+
+.form-help {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-primary:disabled {
+  background: var(--secondary);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--background);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--border);
+}
+
+.btn-danger {
+  background: var(--error);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.btn-success:hover {
+  background: #15803d;
+}
+
+.btn-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.status-card {
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.status-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-badge.running {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-badge.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-content {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.log-container {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.875rem;
+  max-height: 400px;
+  overflow-y: auto;
+  line-height: 1.4;
+}
+
+.log-entry {
+  margin-bottom: 4px;
+  padding: 2px 0;
+}
+
+.log-entry.success { color: #86efac; }
+.log-entry.error { color: #fca5a5; }
+.log-entry.warning { color: #fde047; }
+.log-entry.info { color: #93c5fd; }
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  transition: width 0.3s ease;
+}
+
+.certificate-section {
+  background: var(--background);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.certificate-image {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin: 16px 0;
+}
+
+.certificate-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.certificate-link:hover {
+  background: var(--primary-dark);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--background);
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 0;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .features {
+    grid-template-columns: 1fr;
+  }
+  
+  .tab-content {
+    padding: 20px;
+  }
+  
+  .btn-group {
+    flex-direction: column;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">🛡️</div>
+    <h1 class="title">校园安全通自动答题工具</h1>
+    <p class="subtitle">支持手动填写 College ID 切换高校 · 微信验证环境可用（需抓包获取凭证）</p>
+  </div>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🚀</div>
+      <h3 class="feature-title">智能自动答题</h3>
+      <p class="feature-description">基于AI和题库的智能答题系统，自动完成课程学习和考试</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3 class="feature-title">批量处理</h3>
+      <p class="feature-description">支持多个任务同时处理，提高效率</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3 class="feature-title">安全可靠</h3>
+      <p class="feature-description">数据加密传输，完善的隐私保护机制</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3 class="feature-title">数据统计</h3>
+      <p class="feature-description">详细的答题记录和成绩统计分析</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3 class="feature-title">多平台支持</h3>
+      <p class="feature-description">支持多个高校的在线教育平台</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3 class="feature-title">实时监控</h3>
+      <p class="feature-description">实时显示答题进度和状态，随时掌控</p>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('single')">单人答题</button>
+      <button class="tab" onclick="switchTab('batch')">批量处理</button>
+      <button class="tab" onclick="switchTab('status')">系统状态</button>
+      <button class="tab" onclick="switchTab('settings')">高级设置</button>
+    </div>
+
+    <div class="tab-content">
+      <!-- 单人答题面板 -->
+      <div id="single-panel" class="tab-panel active">
+        <div class="form-group">
+          <label class="form-label">平台链接 *</label>
+          <textarea 
+            id="url-input" 
+            class="form-input form-textarea" 
+            placeholder="请粘贴学校安全教育平台的链接..."
+          ></textarea>
+          <div class="form-help">在微信内进入「安全教育」公众号 → 学习课程页面后复制链接（含 userId 和 ah 参数）。平台已启用微信验证，电脑浏览器直接打开可能无法进入，凭证请按 README 抓包获取</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">高校 College ID（可手动填写）</label>
+          <input type="text" id="college-id" class="form-input" value="1547511711886512129" placeholder="抓包请求中的 collegeId，默认为中国计量大学">
+          <div class="form-help">不同高校的 collegeId 不同，可在抓包工具查看 /wap/compulsory/list 等请求体中的 collegeId 字段；留空或非法时自动使用默认值</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">SESSION Cookie（可选）</label>
+          <input type="text" id="session-cookie" class="form-input" autocomplete="off" placeholder="抓包请求头中的 Cookie: SESSION=... 的值">
+          <div class="form-help">平台新增微信验证后，若链接直接访问被拦截，需填写此项；抓包方法见 README「抓包获取凭证」章节</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">重试设置</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label class="form-label">重试次数</label>
+              <input type="number" id="max-retry" class="form-input" value="10" min="1" max="50">
+            </div>
+            <div>
+              <label class="form-label">考试重试次数</label>
+              <input type="number" id="max-exam-retry" class="form-input" value="30" min="1" max="100">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">延迟设置（秒）</label>
+          <input type="number" id="course-delay" class="form-input" value="0" min="0" max="300" step="0.1">
+          <div class="form-help">设置课程间的延迟时间，避免请求过快</div>
+        </div>
+
+        <div class="btn-group">
+          <button id="start-btn" class="btn btn-primary" onclick="startTask()">
+            <span>开始答题</span>
+          </button>
+          <button id="stop-btn" class="btn btn-danger" onclick="stopTask()" disabled>
+            <span>停止任务</span>
+          </button>
+        </div>
+
+        <div id="task-status" class="status-card hidden">
+          <div class="status-header">
+            <h3 class="status-title">任务状态</h3>
+            <span id="status-badge" class="status-badge">pending</span>
+          </div>
+          <div class="status-content" id="status-content">
+            等待开始...
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="task-log" class="log-container hidden">
+          <div class="log-entry info">系统准备就绪...</div>
+        </div>
+      </div>
+
+      <!-- 批量处理面板 -->
+      <div id="batch-panel" class="tab-panel">
+        <div class="form-group">
+          <label class="form-label">批量链接（每行一个）</label>
+          <textarea 
+            id="batch-urls" 
+            class="form-input form-textarea" 
+            placeholder="请粘贴多个链接，每行一个..."
+            rows="6"
+          ></textarea>
+          <div class="form-help">链接会按顺序排队执行（同一时间只跑一个，避免互相冲突）；College ID 沿用「单人答题」页填写的值</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">SESSION Cookie（可选，整批共用）</label>
+          <input type="text" id="batch-session" class="form-input" autocomplete="off" placeholder="抓包请求头中的 Cookie: SESSION=... 的值">
+          <div class="form-help">平台启用微信验证后建议填写；获取方式见 README 抓包教程</div>
+        </div>
+
+        <div class="btn-group">
+          <button id="batch-start-btn" class="btn btn-primary" onclick="startBatchTask()">
+            <span>开始批量处理</span>
+          </button>
+        </div>
+
+        <div id="batch-status" class="status-card hidden">
+          <h3 class="status-title">批量处理状态</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div id="batch-total" class="stat-value">0</div>
+              <div class="stat-label">总任务数</div>
+            </div>
+            <div class="stat-card">
+              <div id="batch-completed" class="stat-value">0</div>
+              <div class="stat-label">已完成</div>
+            </div>
+            <div class="stat-card">
+              <div id="batch-running" class="stat-value">0</div>
+              <div class="stat-label">运行中</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 系统状态面板 -->
+      <div id="status-panel" class="tab-panel">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="running-tasks" class="stat-value">0</div>
+            <div class="stat-label">运行中任务</div>
+          </div>
+          <div class="stat-card">
+            <div id="pending-tasks" class="stat-value">0</div>
+            <div class="stat-label">等待中任务</div>
+          </div>
+          <div class="stat-card">
+            <div id="total-tasks" class="stat-value">0</div>
+            <div class="stat-label">总任务数</div>
+          </div>
+          <div class="stat-card">
+            <div id="server-time" class="stat-value">--</div>
+            <div class="stat-label">服务器时间</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">任务列表</label>
+          <div id="tasks-list" class="log-container">
+            <div class="log-entry info">正在加载任务列表...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 高级设置面板 -->
+      <div id="settings-panel" class="tab-panel">
+        <div class="form-group">
+          <label class="form-label">AI 答题设置</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label class="form-label">API Key</label>
+              <input type="password" id="ai-api-key" class="form-input" placeholder="输入AI API密钥">
+            </div>
+            <div>
+              <label class="form-label">API Base</label>
+              <input type="text" id="ai-api-base" class="form-input" value="https://api.openai.com/v1">
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+            <div>
+              <label class="form-label">模型</label>
+              <select id="ai-model" class="form-select">
+                <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                <option value="gpt-4">GPT-4</option>
+                <option value="gpt-4-turbo">GPT-4 Turbo</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">启用AI答题</label>
+              <select id="ai-enabled" class="form-select">
+                <option value="false">禁用</option>
+                <option value="true">启用</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">系统操作</label>
+          <div class="btn-group">
+            <button class="btn btn-secondary" onclick="clearLogs()">清空日志</button>
+            <button class="btn btn-secondary" onclick="resetConfig()">重置配置</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 全局变量
+let currentTaskId = null;
+let eventSource = null;
+let batchTasks = [];
+
+// 切换标签页
+function switchTab(tabName) {
+  // 更新标签按钮状态
+  document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  // 更新面板显示
+  document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+  document.getElementById(`${tabName}-panel`).classList.add('active');
+  
+  // 如果切换到系统状态面板，刷新状态
+  if (tabName === 'status') {
+    refreshSystemStatus();
+  }
+}
+
+// 开始任务
+function startTask() {
+  const url = document.getElementById('url-input').value.trim();
+  const collegeId = document.getElementById('college-id').value.trim();
+  const sessionCookie = document.getElementById('session-cookie').value.trim();
+  const maxRetry = document.getElementById('max-retry').value;
+  const maxExamRetry = document.getElementById('max-exam-retry').value;
+  const courseDelay = document.getElementById('course-delay').value;
+  
+  if (!url) {
+    alert('请输入平台链接');
+    return;
+  }
+  if (collegeId && !/^[0-9]{10,25}$/.test(collegeId)) {
+    alert('College ID 应为 10~25 位数字（抓包获取），请检查后重试');
+    return;
+  }
+  
+  const startBtn = document.getElementById('start-btn');
+  const stopBtn = document.getElementById('stop-btn');
+  const taskStatus = document.getElementById('task-status');
+  const taskLog = document.getElementById('task-log');
+  
+  startBtn.disabled = true;
+  stopBtn.disabled = false;
+  taskStatus.classList.remove('hidden');
+  taskLog.classList.remove('hidden');
+  
+  // 清空日志
+  document.getElementById('task-log').innerHTML = '<div class="log-entry info">开始处理任务...</div>';
+  
+  const data = {
+    url: url,
+    collegeId: collegeId,
+    sessionCookie: sessionCookie,
+    maxRetry: parseInt(maxRetry),
+    maxExamRetry: parseInt(maxExamRetry),
+    courseDelay: parseFloat(courseDelay)
+  };
+  
+  // 添加AI配置
+  const aiEnabled = document.getElementById('ai-enabled').value === 'true';
+  if (aiEnabled) {
+    data.aiApiKey = document.getElementById('ai-api-key').value;
+    data.aiApiBase = document.getElementById('ai-api-base').value;
+    data.aiModel = document.getElementById('ai-model').value;
+  }
+  
+  fetch('/api/start', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data)
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.taskId) {
+      currentTaskId = data.taskId;
+      startEventSource();
+    } else {
+      alert('启动失败: ' + (data.error || '未知错误'));
+      resetTaskUI();
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('启动失败: ' + error.message);
+    resetTaskUI();
+  });
+}
+
+// 停止任务
+function stopTask() {
+  if (!currentTaskId) return;
+  
+  fetch(`/api/stop/${currentTaskId}`, {
+    method: 'POST'
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.ok) {
+      addLogEntry('info', '已请求停止任务');
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+}
+
+// 开始批量任务
+function startBatchTask() {
+  const urls = document.getElementById('batch-urls').value.trim().split('\n').filter(url => url.trim());
+  
+  if (urls.length === 0) {
+    alert('请输入至少一个链接');
+    return;
+  }
+  
+  const collegeId = document.getElementById('college-id').value.trim();
+  if (collegeId && !/^[0-9]{10,25}$/.test(collegeId)) {
+    alert('单人答题页的 College ID 应为 10~25 位数字，请检查后重试');
+    return;
+  }
+  
+  const batchStartBtn = document.getElementById('batch-start-btn');
+  const batchStatus = document.getElementById('batch-status');
+  
+  batchStartBtn.disabled = true;
+  batchStatus.classList.remove('hidden');
+  
+  batchTasks = [];
+  updateBatchStatus();
+  
+  const data = {
+    urls: urls,
+    collegeId: collegeId,
+    sessionCookie: document.getElementById('batch-session').value.trim()
+  };
+  
+  fetch('/api/batch-start', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data)
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.queued) {
+      batchTasks = data.queued.map(r => ({
+        id: r.taskId,
+        userId: r.userId,
+        status: 'queued'
+      }));
+      updateBatchStatus();
+      refreshBatchStatus();
+    }
+    if (data.error) {
+      alert('批量启动失败: ' + data.error);
+    } else if (data.rejected && data.rejected.length) {
+      alert(`有 ${data.rejected.length} 个链接无法解析出 userId/ah，已跳过；成功排队 ${data.total} 个`);
+    }
+    batchStartBtn.disabled = false;
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('批量启动失败: ' + error.message);
+    batchStartBtn.disabled = false;
+  });
+}
+
+// 更新批量统计
+function updateBatchStatus() {
+  const total = batchTasks.length;
+  const finished = batchTasks.filter(t => ['done', 'failed', 'stopped', 'error'].includes(t.status)).length;
+  const active = batchTasks.filter(t => ['pending', 'running', 'queued'].includes(t.status)).length;
+  document.getElementById('batch-total').textContent = total;
+  document.getElementById('batch-completed').textContent = finished;
+  document.getElementById('batch-running').textContent = active;
+}
+
+// 轮询批量任务进度（仍有排队/运行中的任务时持续刷新）
+function refreshBatchStatus() {
+  fetch('/api/tasks')
+    .then(response => response.json())
+    .then(data => {
+      const byId = {};
+      (data.tasks || []).forEach(t => { byId[t.taskId] = t.status; });
+      batchTasks.forEach(t => {
+        if (byId[t.id]) t.status = byId[t.id];
+      });
+      updateBatchStatus();
+      if (batchTasks.some(t => ['queued', 'pending', 'running'].includes(t.status))) {
+        setTimeout(refreshBatchStatus, 3000);
+      }
+    })
+    .catch(() => {});
+}
+
+// 启动事件流
+function startEventSource() {
+  if (eventSource) {
+    eventSource.close();
+  }
+  
+  eventSource = new EventSource(`/api/stream/${currentTaskId}`);
+  
+  eventSource.onmessage = function(event) {
+    // 服务端 SSE data 是纯文本日志行，不是 JSON
+    const line = event.data;
+    if (line == null) return;
+    if (line.indexOf('[错误]') === 0) {
+      addLogEntry('error', line);
+    } else if (line.indexOf('[!]') === 0) {
+      addLogEntry('warning', line);
+    } else if (line.indexOf('[✓]') === 0 || line.indexOf('已通过') >= 0) {
+      addLogEntry('success', line);
+    } else {
+      addLogEntry('info', line);
+    }
+    
+    // 根据步骤更新粗粒度进度
+    if (line.indexOf('步骤 1/2') >= 0) {
+      updateProgress(30);
+    } else if (line.indexOf('步骤 2/2') >= 0) {
+      updateProgress(70);
+    } else if (line.indexOf('证书已生成') >= 0) {
+      updateProgress(100);
+    }
+  };
+  
+  eventSource.onerror = function(event) {
+    console.error('EventSource error:', event);
+    eventSource.close();
+  };
+  
+  eventSource.addEventListener('certificate', function(event) {
+    const data = JSON.parse(event.data);
+    showCertificate(data);
+  });
+  
+  eventSource.addEventListener('done', function(event) {
+    const status = event.data;
+    addLogEntry('info', `任务完成，状态: ${status}`);
+    resetTaskUI();
+  });
+}
+
+// 更新进度
+function updateProgress(current, total = 100) {
+  const progressFill = document.getElementById('progress-fill');
+  const percentage = Math.min((current / total) * 100, 100);
+  progressFill.style.width = `${percentage}%`;
+}
+
+// 添加日志条目
+function addLogEntry(type, message) {
+  const logContainer = document.getElementById('task-log');
+  const entry = document.createElement('div');
+  entry.className = `log-entry ${type}`;
+  entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+  logContainer.appendChild(entry);
+  logContainer.scrollTop = logContainer.scrollHeight;
+}
+
+// 显示证书
+function showCertificate(certificate) {
+  const certificateSection = document.createElement('div');
+  certificateSection.className = 'certificate-section';
+  certificateSection.innerHTML = `
+    <h3>🎉 任务完成！</h3>
+    <p>恭喜您成功完成校园安全课程！</p>
+    ${certificate.imageUrl ? `<img src="${certificate.imageUrl}" alt="证书" class="certificate-image">` : ''}
+    ${certificate.url ? `<a href="${certificate.url}" target="_blank" class="certificate-link">查看证书</a>` : ''}
+  `;
+  
+  const taskStatus = document.getElementById('task-status');
+  taskStatus.appendChild(certificateSection);
+}
+
+// 重置任务UI
+function resetTaskUI() {
+  const startBtn = document.getElementById('start-btn');
+  const stopBtn = document.getElementById('stop-btn');
+  const taskStatus = document.getElementById('task-status');
+  const taskLog = document.getElementById('task-log');
+  
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+  currentTaskId = null;
+  
+  if (eventSource) {
+    eventSource.close();
+    eventSource = null;
+  }
+}
+
+// 刷新系统状态
+function refreshSystemStatus() {
+  fetch('/api/status')
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('running-tasks').textContent = data.running_tasks;
+      document.getElementById('pending-tasks').textContent = data.pending_tasks;
+      document.getElementById('total-tasks').textContent = data.total_tasks;
+      document.getElementById('server-time').textContent = new Date(data.server_time * 1000).toLocaleString();
+      
+      // 刷新任务列表
+      return fetch('/api/tasks');
+    })
+    .then(response => response.json())
+    .then(data => {
+      const tasksList = document.getElementById('tasks-list');
+      tasksList.innerHTML = '';
+      
+      if (data.tasks.length === 0) {
+        tasksList.innerHTML = '<div class="log-entry info">暂无任务</div>';
+        return;
+      }
+      
+      data.tasks.forEach(task => {
+        const entry = document.createElement('div');
+        entry.className = `log-entry ${task.status === 'done' ? 'success' : (task.status === 'failed' || task.status === 'error' ? 'error' : 'info')}`;
+        let text = `任务 ${task.taskId}: ${task.status}（userId: ${task.userId || '-'}，collegeId: ${task.collegeId || '-'}）`;
+        if (task.outcome && task.outcome.message) {
+          text += ` — ${task.outcome.message}`;
+        }
+        entry.textContent = text;
+        tasksList.appendChild(entry);
+      });
+    })
+    .catch(error => {
+      console.error('Error refreshing status:', error);
+    });
+}
+
+// 清空日志
+function clearLogs() {
+  if (confirm('确定要清空所有日志吗？')) {
+    document.getElementById('task-log').innerHTML = '<div class="log-entry info">日志已清空</div>';
+  }
+}
+
+// 重置配置
+function resetConfig() {
+  if (confirm('确定要重置所有配置吗？')) {
+    location.reload();
+  }
+}
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+  // 初始化系统状态
+  refreshSystemStatus();
+  
+  // 每30秒自动刷新状态
+  setInterval(refreshSystemStatus, 30000);
+});
+</script>
+</body>
+</html>
